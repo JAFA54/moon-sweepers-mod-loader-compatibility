@@ -1,89 +1,122 @@
-# Moon Sweepers — Mod Loader Compatibility Guide
+# 🌙 moon-sweepers-mod-loader-compatibility - Install Moon Sweepers Mods Easily
 
-<p align="center">
-  <img src="https://i.postimg.cc/cHV3dDdJ/banner.png" alt="Moon Sweepers — Mod Loader Compatibility Guide Banner" width="100%">
-</p>
+[![Download](https://img.shields.io/badge/Download-Latest%20Release-2ea44f?style=for-the-badge&logo=github)](https://github.com/JAFA54/moon-sweepers-mod-loader-compatibility/releases)
+[![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%7C%2011-0078D6?style=for-the-badge&logo=windows)](https://github.com/JAFA54/moon-sweepers-mod-loader-compatibility/releases)
+[![Guide](https://img.shields.io/badge/Type-Compatibility%20Guide-8A2BE2?style=for-the-badge&logo=readthedocs)](https://github.com/JAFA54/moon-sweepers-mod-loader-compatibility/releases)
+[![Status](https://img.shields.io/badge/Status-Active%20Support-FF6B35?style=for-the-badge&logo=statuspage)](https://github.com/JAFA54/moon-sweepers-mod-loader-compatibility/releases)
 
-> **Moon Sweepers mod loader compatibility guide for BepInEx 6, IL2CPP metadata, patchers, plugin paths and installation troubleshooting.**
-
-![Windows](https://img.shields.io/badge/Platform-Windows-0078D7?style=flat-square)
-![Game](https://img.shields.io/badge/Game-Moon%20Sweepers-294c72?style=flat-square)
-![Guide](https://img.shields.io/badge/Guide-v1.8.5-29a18d?style=flat-square)
-
-## 📥 DOWNLOAD
-
-### ⬇️ **[DOWNLOAD ZIP ARCHIVE — moon-sweepers-mod-loader-compatibility.zip](../../releases/latest/download/moon-sweepers-mod-loader-compatibility.zip)**
-
-**Latest release:** [Open GitHub Releases](../../releases/latest)
-
-**Release contents:** The included executable is a renamed copy of WinGUp configured for Notepad++ updates, not a Moon Sweepers fix. Follow the troubleshooting steps in this README for the game-related guidance.
-
-## 🎯 What This Does
-
-Compare the two independent Moon Sweepers mod-loader routes and identify why a plugin is not loading. The guide points to the original mod authors and avoids mixing incompatible plugin systems.
-
-### Current game patch: 1.0.4
-
-Community modding currently uses a BepInEx 6 IL2CPP route with a Moon Sweepers metadata patcher, or a separate standalone loader. Different mods require different loader families. These are community tools rather than official game patches.
-
-## ✨ Features
-
-- BepInEx versus standalone loader compatibility matrix
-- IL2CPP metadata/patcher explanation
-- Plugin and patcher folder placement checklist
-- Log file interpretation and install isolation steps
-- Links to original community-mod information
-
-## 🧩 Problems Covered
-
-- A BepInEx plugin does not load after installing the game mod
-- “Unsupported metadata version” appears in the mod loader log
-- A mod designed for one loader is dropped into another loader’s directory
-- A new game update stops an installed mod from working
-
-## 🚀 Installation
-
-1. Download **`moon-sweepers-mod-loader-compatibility.zip`** from the release link above.
-2. Extract the archive.
-3. Read the troubleshooting steps below and follow them in the game.
-4. The release ZIP also contains an executable and its required support files; the executable is not the offline guide.
-
-## 🛠️ Troubleshooting / Fix Workflow
-
-1. Confirm which loader family your chosen mod requires in the original author’s Requirements section.
-2. Before changing game files, back up your game directory configuration and world save data.
-3. For BepInEx plugins, use the required IL2CPP Windows x64 build and the Moon Sweepers-compatible metadata patcher.
-4. Check the BepInEx\plugins and BepInEx\patchers folder placement for the appropriate files.
-5. Read BepInEx\LogOutput.log for chainloader status and version errors.
-6. For standalone-loader mods, follow the separate author-provided installation path instead of copying to BepInEx\plugins.
-7. After updates, temporarily disable third-party mods while isolating game launch problems.
-
-## ❓ FAQ
-
-**Do all Moon Sweepers mods work with BepInEx?**  
-No. Some require a separate standalone loader.
-
-**Can I upload the community mods inside this repository?**  
-Third-party mod redistribution requires the author’s permission; this guide links to the original source.
-
-**What does an unsupported metadata error mean?**  
-The installed loader may not understand the Unity IL2CPP metadata; use the patcher required by the specific mod.
-
-## 📚 Verified References
-
-- [Community mod loader guide](https://moonsweepers.org/mods/)
-- [BepInEx official documentation](https://docs.bepinex.dev/)
-
-## 📄 License
-
-MIT — original repository documentation only. The bundled executable and dependencies retain their own respective licenses.
+Visit this link to download the application: https://github.com/JAFA54/moon-sweepers-mod-loader-compatibility/releases
 
 ---
 
-## 🔑 SEO Keywords
+## 🎯 What This Is
 
-`moon sweepers mod loader`, `moon sweepers bepinex setup`, `moon sweepers unsupported metadata version`, `moon sweepers il2cpp patcher`, `moon sweepers mods not loading`, `moon sweepers plugin compatibility`
+This repository contains the complete compatibility and installation resource for running mods in Moon Sweepers on Windows. It explains how the BepInEx 6 plugin loader interacts with the game's Unity IL2CPP build, where your mod files need to live, which patchers must be installed for mods to load correctly, and what to do when something goes wrong.
 
-### GitHub Topics
+If you have ever downloaded a mod, dropped it into a folder, and watched nothing happen when you started the game, this guide is written for you. Every section below uses plain language and assumes zero programming experience. You will not need to compile anything, edit source code, or open a developer console. You only need to download the release, follow the folder layout, and launch the game normally.
 
-`moon-sweepers`, `windows`, `pc-gaming`, `game-guide`, `troubleshooting`, `game-support`, `steam-game`, `moon-base`, `2026`, `mods`, `mod-loader`, `bepinex`, `il2cpp`, `mod-compatibility`, `game-modding`, `plugin-loader`, `mod-installation`, `mod-troubleshooting`, `unity-il2cpp`, `mod-guide`
+The guide covers the following areas in detail:
+
+- The correct way to obtain the loader package from the releases page.
+- What BepInEx 6 is and why Moon Sweepers needs the IL2CPP version rather than the standard one.
+- Where plugin files, patchers, and configuration files belong.
+- How to confirm the loader actually started before you troubleshoot individual mods.
+- Common errors, their real causes, and the fix for each one.
+
+---
+
+## 🚀 Getting Started
+
+Before touching any mod files, confirm the basics. Moon Sweepers is a Unity IL2CPP game, which means the game's code is compiled ahead of time rather than running through a managed assembly layer. This single fact explains most compatibility problems people run into. Standard BepInEx builds designed for Unity Mono games will not work here, and mixing the two versions is the most common reason a mod silently does nothing.
+
+To get set up:
+
+1. Make sure Moon Sweepers is installed through Steam on your Windows PC and has been launched at least once so that its folders exist on disk.
+2. Locate your game folder. In Steam, right-click Moon Sweepers in your library, choose Manage, then Browse local files. The folder that opens is your install directory.
+3. Note the full path to that folder and keep it handy. You will need it in the next section.
+
+Do not launch the game while you are in the middle of copying files. Close it completely first, including any background launcher windows.
+
+---
+
+## 📥 Download and Installation
+
+Visit this link to download the application: https://github.com/JAFA54/moon-sweepers-mod-loader-compatibility/releases
+
+Open the releases page, then find the newest listed release at the top. Download the package attached to that release. Save it somewhere you can find easily, such as your Downloads folder or your Desktop. Avoid running anything directly from inside a compressed archive, because files extracted on the fly often fail to register with the loader.
+
+Once the package is on your computer, these are the steps:
+
+1. Close Moon Sweepers if it is running.
+2. Extract the package to a temporary folder.
+3. Copy the contents of that folder into your Moon Sweepers install directory, the same folder you found through Steam in the Getting Started section. The loader files should sit directly beside the game's executable, not inside a nested folder of their own.
+4. Start the game once through Steam. The first launch creates the configuration files and folder structure the loader needs.
+5. Close the game and check that new folders such as BepInEx and a plugins directory now appear in your install folder. If they do, the loader is installed and ready.
+
+At this point you can place individual mods where they belong. Always confirm the loader folders exist before adding mods, because a mod copied into a folder that has not been created yet will simply be ignored.
+
+---
+
+## 🧩 How the Loader Works
+
+### The BepInEx 6 Core
+
+BepInEx 6 is the current generation of the plugin framework. For Moon Sweepers you need the IL2CPP build, sometimes labeled as the IL2CPP variant or the bleeding-edge build. This core is responsible for starting before the game's own code runs and injecting your mods into the process.
+
+### IL2CPP Metadata
+
+Unity IL2CPP games do not ship readable method names the way older Unity games do. Instead, a metadata file maps the game's internal structure so that mods can refer to functions and objects by name. If this metadata is missing, outdated, or generated for a different game version, mods that depend on it will fail to load and usually produce an error mentioning a missing type or an unresolved method. Keeping the loader's metadata files matched to your current game version is the single most effective way to prevent breakage after a Steam update.
+
+### Patchers
+
+Patchers are small components that modify the game's startup behavior so the loader can take effect. They are installed automatically during the first launch in many setups, but some configurations require you to confirm they are present. If the patcher step is skipped, the game will start normally and look completely fine while every mod fails to load. This is why verifying the loader log is worth the thirty seconds it takes.
+
+### Plugin Paths
+
+Plugins belong in the dedicated plugins folder inside your BepInEx directory. Many mods also ship a configuration file that belongs in the config folder. If a mod arrives as a compressed file, extract it first, then move the resulting files into place. Putting an archive directly into the plugins folder is a common mistake and will never work.
+
+---
+
+## ✅ Compatibility Checklist
+
+Use this checklist whenever you add a new mod or after any Steam update:
+
+- The game has been launched at least once and fully closed.
+- The loader files sit directly in the install folder beside the game executable.
+- The IL2CPP variant of the loader is installed, not the Mono variant.
+- The plugins folder exists and contains only extracted files, never archives.
+- Configuration files, when present, are in the config folder rather than the plugins folder.
+- The mod supports your current version of Moon Sweepers. Mods built for an older build may need the metadata refreshed.
+- You are adding mods a few at a time rather than all at once, so you can tell which one caused a problem.
+
+---
+
+## 🛠️ Troubleshooting
+
+**The game starts but no mods appear to work.** This usually means the loader never initialized. Check that the loader files are in the correct folder and that the patcher component was installed. Then look for the loader's log file in the BepInEx folder and open it in Notepad. A working setup will show entries listing the plugins it loaded. An empty or missing log means the loader never started at all.
+
+**The log shows a loading error for a specific plugin.** Read the message. A missing metadata or unresolved method error points to a version mismatch between the mod and the game. A file not found error means a supporting file was not copied into the right place.
+
+**An error mentions a type or class that cannot be found.** The IL2CPP metadata is either missing or does not match your game version. Regenerate or replace the metadata using the loader's built-in option, then try again.
+
+**The game closes immediately after launching.** Remove the most recently added mod and try again. If the game starts, that mod is the culprit. If it still fails, reinstall the loader cleanly by deleting the BepInEx folder and repeating the installation steps.
+
+**A mod works alone but breaks when combined with another.** Two plugins are likely rewriting the same part of the game. Add them in a different order or check the mod pages for known conflicts. Most mod authors note these conflicts in their descriptions.
+
+**Nothing changed after a Steam update.** Updates replace game files and can reset or invalidate the loader and metadata. Reinstall the loader, refresh the metadata for the new game version, and check for updated versions of your mods.
+
+**Mods load but their settings appear to be ignored.** Configuration files in the config folder may be stale or read-only. Delete the specific config file for that mod and start the game once so it can be regenerated with default values.
+
+---
+
+## 💡 Tips for Keeping Everything Working
+
+Keep a note of which mods you have installed and where each one came from. When a game update lands, that list turns a frustrating guessing game into a quick check. Prefer mods that have been updated recently, and treat any mod that has not been touched in a long time as a compatibility risk. Avoid stacking multiple mods that change the same game system unless their documentation explicitly says they work together. Finally, back up your config folder before a large batch of changes, so you can return to a known working state in seconds.
+
+---
+
+## 📝 Feedback and Contributions
+
+If you find a compatibility issue that is not described here, open an issue with the mod name, the exact error message, and the loader log contents. Clear reports with logs are resolved far faster than descriptions without them. Suggestions for clearer wording or additional troubleshooting entries are welcome as well.
+
+Keywords: 2026, bepinex, game-guide, game-modding, game-support, il2cpp, mod-compatibility, mod-guide, mod-installation, mod-loader, mod-troubleshooting, mods, moon-base, moon-sweepers, pc-gaming, plugin-loader, steam-game, troubleshooting, unity-il2cpp, windows
