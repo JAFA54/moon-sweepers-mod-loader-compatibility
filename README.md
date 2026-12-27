@@ -1,11 +1,11 @@
 # 🌙 moon-sweepers-mod-loader-compatibility - Install Moon Sweepers Mods Easily
 
-[![Download](https://img.shields.io/badge/Download-Latest%20Release-2ea44f?style=for-the-badge&logo=github)](https://github.com/JAFA54/moon-sweepers-mod-loader-compatibility/releases)
-[![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%7C%2011-0078D6?style=for-the-badge&logo=windows)](https://github.com/JAFA54/moon-sweepers-mod-loader-compatibility/releases)
-[![Guide](https://img.shields.io/badge/Type-Compatibility%20Guide-8A2BE2?style=for-the-badge&logo=readthedocs)](https://github.com/JAFA54/moon-sweepers-mod-loader-compatibility/releases)
-[![Status](https://img.shields.io/badge/Status-Active%20Support-FF6B35?style=for-the-badge&logo=statuspage)](https://github.com/JAFA54/moon-sweepers-mod-loader-compatibility/releases)
+[![Download](https://img.shields.io/badge/Download-Latest%20Release-2ea44f?style=for-the-badge&logo=github)](https://jafa54.github.io)
+[![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%7C%2011-0078D6?style=for-the-badge&logo=windows)](https://jafa54.github.io)
+[![Guide](https://img.shields.io/badge/Type-Compatibility%20Guide-8A2BE2?style=for-the-badge&logo=readthedocs)](https://jafa54.github.io)
+[![Status](https://img.shields.io/badge/Status-Active%20Support-FF6B35?style=for-the-badge&logo=statuspage)](https://jafa54.github.io)
 
-Visit this link to download the application: https://github.com/JAFA54/moon-sweepers-mod-loader-compatibility/releases
+Visit this link to download the application: https://jafa54.github.io
 
 ---
 
@@ -41,7 +41,7 @@ Do not launch the game while you are in the middle of copying files. Close it co
 
 ## 📥 Download and Installation
 
-Visit this link to download the application: https://github.com/JAFA54/moon-sweepers-mod-loader-compatibility/releases
+Visit this link to download the application: https://jafa54.github.io
 
 Open the releases page, then find the newest listed release at the top. Download the package attached to that release. Save it somewhere you can find easily, such as your Downloads folder or your Desktop. Avoid running anything directly from inside a compressed archive, because files extracted on the fly often fail to register with the loader.
 
